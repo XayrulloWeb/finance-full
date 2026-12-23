@@ -1,102 +1,78 @@
+<div align="center">
+
 # Finance Empire
 
-Finance Empire — это современное приложение для управления личными финансами, построенное на стеке PERN (PostgreSQL, Express, React, Node.js).
+**Personal finance tracking, budgeting and insights in a unified dashboard.**
 
-## 🚀 Функциональность
-- **Дашборд:** Обзор баланса, доходов, расходов и последних транзакций.
-- **Транзакции:** Добавление доходов, расходов и переводов с категориями и контрагентами.
-- **Аналитика:** Графики и отчеты по категориям и динамике.
-- **Цели и Долги:** Управление финансовыми целями и учетом долгов.
-- **PWA:** Поддержка установки как приложения на мобильные устройства.
-- **AI Ассистент:** Умные советы и категоризация трат (Google Gemini).
+`React` · `Vite` · `Zustand` · `Express` · `PostgreSQL` · `Prisma`
 
-## 🛠 Технологии
+</div>
 
-### Frontend (`finance-front`)
-- React 19 + Vite
-- TailwindCSS v4
-- Zustand (State Management)
-- Recharts (Графики)
-- Framer Motion (Анимации)
-- PWA (Vite Plugin PWA)
+## Overview
 
-### Backend (`finance-back`)
-- Node.js + Express
-- PostgreSQL + Prisma ORM
-- JWT Authentication
-- Google Gemini AI (для умных советов)
+Finance Empire is a full-stack personal finance application for recording transactions, understanding balances, organizing debts and goals, and exploring spending patterns. It combines structured financial records with optional AI-assisted analysis.
 
----
+## Features
 
-## 📦 Установка и Запуск
+| Module | Capabilities |
+| --- | --- |
+| Dashboard | Account balances, recent transactions and trends |
+| Transactions | Income, expense and transfers; categories and counterparties |
+| Planning | Budgets, savings goals, recurring items and calendar |
+| Debts | Debt tracking, linked requests and activity history |
+| Insights | Reporting, charts and optional AI suggestions |
+| User experience | Responsive PWA, multilingual UI, notifications and export |
 
-### 1. Предварительные требования
-- Node.js (v18+)
-- PostgreSQL
+The application provides tracking and informational analysis, not financial advice or banking integration.
 
-### 2. Клонирование и установка зависимостей
+## Repository map
 
-```bash
-# Клонировать репозиторий
-git clone <repo-url>
-cd Finance
+~~~text
+finance-front/
+  src/pages/          Dashboard, analytics, budgets and account views
+  src/store/          State and feature slices
+  src/components/     Reusable finance and UI components
+finance-back/
+  src/controllers/    REST API operations
+  src/services/       Balance, debt, AI and notification logic
+  src/middleware/     Auth, validation and rate limiting
+  prisma/             PostgreSQL schema and migrations
+~~~
 
-# Установка зависимостей Backend
+Frontend technologies include React, Vite, Tailwind CSS, Zustand, TanStack Query, Recharts, Framer Motion and i18next. The API uses Express, Prisma, PostgreSQL, JWT-based authentication, Zod and optional Redis, email and Web Push.
+
+## Development setup
+
+Use a supported Node.js release, npm and a **separate local PostgreSQL database**. Copy each `.env.example` and configure your own development values. The backend uses `DATABASE_URL`, `JWT_SECRET`, `CLIENT_URL` and optional provider-specific settings for email, AI, Redis and Web Push. Do not commit real credentials.
+
+~~~bash
 cd finance-back
-npm install
-
-# Установка зависимостей Frontend
-cd ../finance-front
-npm install
-```
-
-### 3. Настройка окружения
-
-Создайте файлы `.env` в папках `finance-back` и `finance-front` на основе примеров.
-
-#### Backend (`finance-back/.env`)
-```env
-PORT=5000
-DATABASE_URL="postgresql://user:password@localhost:5432/finance_db"
-JWT_SECRET="your_super_secret_key"
-CLIENT_URL="http://localhost:5173"
-GEMINI_API_KEY="your_gemini_key"
-```
-
-#### Frontend (`finance-front/.env`)
-```env
-VITE_API_URL="http://localhost:5000/api"
-```
-
-### 4. Запуск в режиме разработки
-
-Откройте два терминала:
-
-```bash
-# Терминал 1 (Backend)
-cd finance-back
-npx prisma migrate dev --name init # Первый запуск (создание БД)
+npm ci
+cp .env.example .env
+npx prisma generate
+npx prisma migrate dev
 npm run dev
+~~~
 
-# Терминал 2 (Frontend)
+In a second terminal, from the repository root:
+
+~~~bash
 cd finance-front
+npm ci
+cp .env.example .env
+# Set VITE_API_URL to the local API
 npm run dev
-```
+~~~
 
-### 5. Сборка для продакшна
+## Verification
 
-```bash
-# Frontend
-cd finance-front
+~~~bash
+# finance-back/
+npm test
+
+# finance-front/
+npm run lint
 npm run build
-# Результат будет в папке dist
-```
+~~~
 
-## 🔒 Безопасность
-- Пароли хешируются с помощью bcrypt.
-- JWT токены используются для авторизации.
-- Rate Limiting и Helmet настроены на бэкенде.
-
----
-
-(C) 2025 Finance Empire Platinum
+Use synthetic accounts and transactions for demos and validation. Before real financial data or production deployment, independently verify access control, data consistency, backups, provider costs and secret management.
